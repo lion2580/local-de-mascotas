@@ -1,0 +1,2107 @@
+/* ========================================
+   RESET GLOBAL · BASE DEL SITIO
+======================================== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   CONFIGURACIÓN GLOBAL
+======================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========================================
+   BODY · ESTILOS GENERALES
+======================================== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f8f9fb;
+  color: #111;
+  line-height: 1.5;
+
+  /* Espacio para navbar fija */
+  padding-top: 80px;
+}
+
+/* ========================================
+   ELEMENTOS BÁSICOS
+======================================== */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+/* ========================================
+   NAVBAR · HEADER PRINCIPAL
+======================================== */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  background: #fdf6f0;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+
+  z-index: 1000;
+}
+
+/* ========================================
+   CONTENEDOR INTERNO
+======================================== */
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  max-width: 1200px;
+  margin: auto;
+  padding: 12px 20px;
+  gap: 20px;
+}
+
+/* ========================================
+   LOGO
+======================================== */
+.nav-logo {
+  width: 110px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+  transform: scale(1.05);
+}
+
+/* ========================================
+   MENÚ MÓVIL
+======================================== */
+.nav-links {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 75%;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  padding: 80px 20px;
+
+  background: #fffaf3;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+
+  transition: right 0.3s ease;
+  z-index: 2000;
+}
+
+/* ACTIVO */
+.nav-links.show {
+  right: 0;
+}
+
+/* LINKS */
+.nav-links a {
+  color: #333;
+  padding: 10px;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+
+.nav-links a:hover {
+  background: #f5e9da;
+}
+
+/* ========================================
+   OVERLAY MENÚ
+======================================== */
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.3);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+  z-index: 900;
+}
+
+.nav-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ========================================
+   BOTONES GENERALES
+======================================== */
+.icon-btn {
+  background: #c8a97e;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 14px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon-btn:hover {
+  opacity: 0.85;
+}
+
+/* ========================================
+   BOTONES MÓVIL
+======================================== */
+.nav-mobile-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.menu-toggle {
+  font-size: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* ========================================
+   BOTÓN CARRITO
+======================================== */
+.icon-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  background: #c8a97e;
+  color: #fff;
+
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  position: relative;
+
+  transition: transform 0.2s ease;
+}
+
+.icon-nav:hover {
+  transform: translateY(-1px);
+}
+
+/* CONTADOR */
+.icon-nav[data-count]:not([data-count="0"])::after {
+  content: attr(data-count);
+  position: absolute;
+  top: -6px;
+  right: -6px;
+
+  background: #fff;
+  color: #c8a97e;
+
+  font-weight: 700;
+  font-size: 0.75em;
+
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+  text-align: center;
+
+  border-radius: 50%;
+}
+
+/* ANIMACIÓN CARRITO */
+@keyframes carrito-bump {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.icon-nav.bump {
+  animation: carrito-bump 0.3s ease;
+}
+
+/* ========================================
+   DESKTOP
+======================================== */
+.nav-right {
+  display: none;
+}
+
+@media (min-width: 768px) {
+
+  /* MENÚ NORMAL */
+  .nav-links {
+    position: static;
+    height: auto;
+    width: auto;
+
+    display: flex !important;
+    flex-direction: row;
+
+    background: none;
+    box-shadow: none;
+
+    padding: 0;
+    gap: 20px;
+
+    right: 0;
+  }
+
+  /* OCULTAR OVERLAY */
+  .nav-overlay {
+    display: none;
+  }
+
+  /* BOTONES DESKTOP */
+  .nav-right {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* OCULTAR BOTONES MÓVIL */
+  .nav-mobile-buttons {
+    display: none;
+  }
+}
+
+/* ========================================
+   HERO · SECCIÓN PRINCIPAL
+======================================== */
+.hero {
+  min-height: 85vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  background: linear-gradient(135deg, #fffaf3, #f5e9da);
+
+  padding: 0 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========================================
+   CONTENEDOR
+======================================== */
+.hero-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ========================================
+   CONTENIDO
+======================================== */
+.hero-content {
+  max-width: 650px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ========================================
+   TÍTULO
+======================================== */
+.hero-title {
+  font-size: 3em;
+  line-height: 1.2;
+  margin-bottom: 15px;
+
+  color: #2c2c2c;
+  font-weight: 700;
+}
+
+/* ========================================
+   SUBTÍTULO
+======================================== */
+.hero-subtitle {
+  font-size: 1.15em;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* ========================================
+   BENEFICIOS
+======================================== */
+.hero-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+
+  margin-bottom: 25px;
+}
+
+.hero-benefits span {
+  background: rgba(200, 169, 126, 0.15);
+  color: #6b4f2a;
+
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85em;
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+.hero-btns {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BOTÓN PRINCIPAL */
+.btn-hero-primary {
+  background: linear-gradient(135deg, #d4af37, #f5d76e);
+  color: #000;
+
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-hero-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+}
+
+/* BOTÓN WHATSAPP */
+.btn-hero-whatsapp {
+  background: rgba(37, 211, 101, 0.58);
+  color: #000;
+
+  border: 1px solid rgba(37, 211, 102, 0.4);
+  padding: 12px 22px;
+  border-radius: 12px;
+
+  font-weight: 500;
+  cursor: pointer;
+
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.btn-hero-whatsapp:hover {
+  background: #25d366;
+  color: #fff;
+
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* CLICK */
+.btn-hero-primary:active,
+.btn-hero-whatsapp:active {
+  transform: scale(0.96);
+}
+
+/* ========================================
+   EFECTO DECORATIVO
+======================================== */
+.hero::after {
+  content: "";
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  background: radial-gradient(circle, rgba(200,169,126,0.15), transparent 70%);
+
+  top: -100px;
+  right: -100px;
+
+  z-index: 0;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+
+  .hero-title {
+    font-size: 2.2em;
+  }
+
+  .hero-subtitle {
+    font-size: 1em;
+  }
+
+  .hero-btns button {
+    width: 100%;
+  }
+
+  .hero-benefits {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+/* ========================================
+   CATEGORÍAS
+======================================== */
+.categorias {
+  padding: 50px 20px;
+  background: #fffaf3;
+  text-align: center;
+}
+
+.categorias h2 {
+  font-size: 2em;
+  margin-bottom: 25px;
+  color: #2c2c2c;
+}
+
+/* GRID */
+.categorias-grid {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+}
+
+/* SCROLL */
+.categorias-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.categorias-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #c8a97e, #b89663);
+  border-radius: 10px;
+}
+
+/* CARD */
+.cat {
+  min-width: 130px;
+  padding: 18px 15px;
+
+  background: #fff;
+  border-radius: 18px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  cursor: pointer;
+
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+  transition: all 0.25s ease;
+}
+
+/* ICONO */
+.cat-icon {
+  font-size: 1.9em;
+  transition: transform 0.25s ease;
+}
+
+/* TEXTO */
+.cat p {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #333;
+}
+
+/* HOVER */
+.cat:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.cat:hover .cat-icon {
+  transform: scale(1.2) rotate(6deg);
+}
+
+/* ACTIVA */
+.cat.active {
+  background: linear-gradient(135deg, #c8a97e, #b89663);
+  color: #fff;
+
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(200,169,126,0.4);
+}
+
+.cat.active p {
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .categorias {
+    padding: 30px 15px;
+  }
+
+  .cat {
+    min-width: 110px;
+    padding: 14px;
+  }
+
+  .cat-icon {
+    font-size: 1.6em;
+  }
+
+  .cat p {
+    font-size: 13px;
+  }
+}
+
+@media (min-width: 768px) {
+  .categorias-grid {
+    justify-content: center;
+    overflow-x: visible;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+/* ========================================
+   PRODUCTOS · GRID + CARDS
+======================================== */
+
+/* GRID */
+.grid-v2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ========================================
+   CARD
+======================================== */
+.card-v2 {
+  width: 100%;
+  max-width: 320px;
+
+  background: #fff;
+  border-radius: 18px;
+  padding: 12px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  margin: auto;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-v2:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+/* ========================================
+   PRODUCTOS · CONTENEDOR
+======================================== */
+.productos {
+  padding: 50px 20px;
+  background: linear-gradient(180deg, #ffffff, #f1f1f1);
+  text-align: center;
+}
+
+.productos h2 {
+  font-size: 2.6em;
+  font-weight: 700;
+}
+
+/* TEXTO AUXILIAR */
+.sin-talla {
+  font-size: 0.85rem;
+  color: #777;
+}
+/* ========================================
+   HEADER
+======================================== */
+.card-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.nombre {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #2c2c2c;
+  letter-spacing: 0.3px;
+}
+
+.nombre::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: #c8a97e;
+  margin: 4px auto 0;
+}
+
+.top-label {
+  font-size: 0.6em;
+  background: #c8a97e;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+
+/* ========================================
+   IMAGEN
+======================================== */
+.img-box {
+  width: 100%;
+  height: 190px;
+
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+
+  margin-bottom: 10px;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card-v2:hover .img-box img {
+  transform: scale(1.08);
+}
+
+.img-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0);
+  transition: 0.3s;
+}
+
+.card-v2:hover .img-box::after {
+  background: rgba(0,0,0,0.15);
+}
+
+/* BOTÓN EXPANDIR */
+.expand-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+
+  width: 35px;
+  height: 35px;
+
+  border-radius: 50%;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+
+  cursor: pointer;
+  font-size: 16px;
+
+  transition: 0.3s;
+  z-index: 10;
+}
+
+.expand-btn:hover {
+  background: #c8a97e;
+}
+
+/* ========================================
+   INFO BOX
+======================================== */
+.info-box {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 5;
+}
+
+.info-btn {
+  width: 26px;
+  height: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+
+  border-radius: 50%;
+  font-size: 0.8em;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.info-btn:hover {
+  transform: scale(1.1);
+}
+
+/* OVERLAY LIMPIO */
+.info-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%) scale(0.9);
+
+  width: 220px;
+  padding: 14px;
+
+  background: rgba(0,0,0,0.92);
+  color: #fff;
+
+  border-radius: 14px;
+  font-size: 0.8em;
+  line-height: 1.5;
+  text-align: center;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: 0.25s ease;
+}
+
+.info-box:hover .info-overlay {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ========================================
+   PRECIO
+======================================== */
+.precio {
+  transition: all 0.25s ease;
+}
+
+.precio.cambio {
+  transform: scale(1.2);
+  color: #28a745;
+  text-shadow: 0 0 8px rgba(40,167,69,0.4);
+}
+
+/* ========================================
+   TALLAS
+======================================== */
+.tallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+
+  margin: 12px 0;
+}
+
+.talla-btn {
+  min-width: 32px;
+  padding: 6px 10px;
+
+  border-radius: 999px;
+  border: 1px solid #e5e5e5;
+
+  background: #fff;
+  color: #444;
+
+  font-size: 0.75em;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.talla-btn:hover {
+  border-color: #c8a97e;
+  color: #c8a97e;
+  transform: translateY(-1px);
+}
+
+.talla-btn.activa {
+  background: #c8a97e;
+  color: #fff;
+  border-color: #c8a97e;
+
+  box-shadow: 0 4px 12px rgba(200,169,126,0.4);
+  transform: scale(1.12);
+}
+
+/* ========================================
+   BOTONES
+======================================== */
+.btn-comprar {
+  width: 100%;
+  padding: 12px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(135deg, #c8a97e, #b89663);
+  color: #fff;
+
+  font-weight: 600;
+  font-size: 0.9em;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.btn-comprar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.btn-comprar:active {
+  transform: scale(0.95);
+}
+
+.btn-comprar.added {
+  background: #28a745;
+}
+/* ========================================
+   PAÑOLETA · CONTENEDOR
+======================================== */
+.panioleta {
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* TÍTULO */
+.subtitulo {
+  font-size: 0.85em;
+  color: #555;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+/* ========================================
+   BOTONES PAÑOLETA
+======================================== */
+.panioleta-btn {
+  min-width: 70px;
+  padding: 8px 14px;
+  margin: 4px;
+
+  border-radius: 999px;
+  border: 1px solid #e5e5e5;
+
+  background: #fff;
+  color: #444;
+
+  font-size: 0.8em;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+/* HOVER */
+.panioleta-btn:hover {
+  border-color: #c8a97e;
+  color: #c8a97e;
+
+  transform: translateY(-1px);
+}
+
+/* ACTIVA */
+.panioleta-btn.activa {
+  background: linear-gradient(135deg, #c8a97e, #b89663);
+  color: #fff;
+  border-color: #c8a97e;
+
+  box-shadow: 0 4px 12px rgba(200,169,126,0.4);
+  transform: scale(1.08);
+}
+/* ========================================
+   CONTENEDOR BOTONES
+======================================== */
+.card-buttons {
+  display: flex;
+  gap: 10px; /* 🔥 separación real */
+  padding: 10px;
+}
+
+/* ========================================
+   BOTÓN BASE
+======================================== */
+.btn-comprar {
+  flex: 1;
+  padding: 11px;
+
+  border-radius: 12px;
+  font-size: 0.85em;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+/* ========================================
+   AGREGAR (SECUNDARIO)
+======================================== */
+.btn-comprar:not(.compra) {
+  background: #fff;
+  color: #c8a97e;
+  border: 1px solid #c8a97e;
+}
+
+.btn-comprar:not(.compra):hover {
+  background: #c8a97e;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   COMPRAR (PRINCIPAL)
+======================================== */
+.btn-comprar.compra {
+  background: linear-gradient(135deg, #25d366, #1ebe5a);
+  color: #fff;
+  border: none;
+
+  box-shadow: 0 4px 15px rgba(37,211,102,0.3);
+}
+
+.btn-comprar.compra:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(37,211,102,0.5);
+}
+
+/* ========================================
+   CLICK
+======================================== */
+.btn-comprar:active {
+  transform: scale(0.95);
+}
+/* ========================================
+   TÍTULO SECCIÓN
+======================================== */
+.section-title {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+  .img-box {
+    height: 170px;
+  }
+}
+
+/* ========================================
+   CTA · LLAMADO A LA ACCIÓN
+======================================== */
+.cta {
+  background: linear-gradient(135deg,#c8a97e,#bda584);
+  color: #fff;
+
+  padding: 90px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ========================================
+   EFECTO DECORATIVO
+======================================== */
+.cta::before {
+  content: "";
+  position: absolute;
+
+  width: 350px;
+  height: 350px;
+
+  background: rgba(255,255,255,0.08);
+  border-radius: 50%;
+
+  top: -100px;
+  right: -100px;
+}
+
+/* ========================================
+   CONTENEDOR
+======================================== */
+.cta-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.cta-content {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+
+  position: relative;
+  z-index: 2;
+}
+
+/* ========================================
+   TEXTO
+======================================== */
+.cta-title {
+  font-size: 2.5em;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.cta-text {
+  font-size: 1.1em;
+  margin-bottom: 15px;
+  opacity: 0.95;
+}
+
+.cta-extra {
+  display: inline-block;
+  font-size: 0.85em;
+
+  margin-bottom: 25px;
+
+  background: rgba(0,0,0,0.15);
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+/* ========================================
+   BOTÓN CTA
+======================================== */
+.cta-btn {
+  position: relative; /* 🔥 NECESARIO PARA ::after */
+
+  background: #fff;
+  color: #c8a97e;
+
+  padding: 15px 32px;
+  border-radius: 40px;
+
+  font-weight: 700;
+  font-size: 1em;
+
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* HOVER */
+.cta-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* CLICK */
+.cta-btn:active {
+  transform: scale(0.95);
+}
+
+/* ========================================
+   EFECTO ONDA (SUTIL)
+======================================== */
+.cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: 40px;
+
+  box-shadow: 0 0 0 0 rgba(255,255,255,0.5);
+  opacity: 0;
+
+  transition: 0.4s;
+}
+
+.cta-btn:hover::after {
+  opacity: 1;
+  box-shadow: 0 0 0 12px rgba(255,255,255,0);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+
+  .cta {
+    padding: 70px 15px;
+  }
+
+  .cta-title {
+    font-size: 2em;
+  }
+}
+/* ========================================
+   ENVÍOS · FORMULARIO
+======================================== */
+.envios {
+  padding: 70px 20px;
+  background: #f8f9fb;
+
+  display: none; /* controlado por JS */
+}
+
+.envios.activo {
+  display: block;
+}
+
+/* ========================================
+   CONTENEDOR
+======================================== */
+.envios-container {
+  max-width: 600px;
+  margin: auto;
+}
+
+/* ========================================
+   CARD
+======================================== */
+.envios-content {
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ========================================
+   TEXTO
+======================================== */
+.envios-title {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.envios-text {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #666;
+}
+
+/* ========================================
+   RESUMEN
+======================================== */
+.resumen-envio {
+  background: #f5e9da;
+  padding: 12px;
+  border-radius: 10px;
+
+  margin-bottom: 20px;
+  text-align: center;
+
+  font-size: 0.9em;
+}
+
+/* ========================================
+   FORMULARIO
+======================================== */
+.form-group {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #444;
+
+  display: block;
+  margin-bottom: 4px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+
+  border-radius: 10px;
+  border: 1px solid #ddd;
+
+  font-family: inherit;
+  font-size: 0.9em;
+
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* FOCUS (MUY IMPORTANTE UX) */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #c8a97e;
+  box-shadow: 0 0 0 2px rgba(200,169,126,0.2);
+}
+
+/* ERROR */
+.input-error {
+  border: 1px solid #ef4444;
+  background: #fff0f0;
+}
+
+/* ========================================
+   BOTÓN
+======================================== */
+.btn-envio {
+  width: 100%;
+  padding: 12px;
+
+  border-radius: 12px;
+  border: none;
+
+  background: #25d366;
+  color: #fff;
+
+  font-weight: 600;
+  font-size: 0.95em;
+
+  cursor: pointer;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* HOVER */
+.btn-envio:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+/* CLICK */
+.btn-envio:active {
+  transform: scale(0.96);
+}
+/* ========================================
+   REDES SOCIALES · SECCIÓN
+======================================== */
+.redes {
+  padding: 60px 20px;
+  background: #f8f9fb;
+  text-align: center;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+.redes-title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+
+  color: #2c2c2c;
+  font-weight: 600;
+}
+
+.redes-subtitle {
+  font-size: 1rem;
+  margin-bottom: 30px;
+
+  color: #666;
+}
+
+/* ========================================
+   GRID
+======================================== */
+.redes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* ========================================
+   BOTONES BASE
+======================================== */
+.redes-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+
+  padding: 12px 22px;
+  border-radius: 999px;
+
+  font-weight: 500;
+
+  border: 1px solid transparent;
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ========================================
+   VARIANTES DE COLOR
+======================================== */
+.redes-btn.whatsapp {
+  background: rgba(37, 211, 102, 0.1);
+  color: #25d366;
+  border-color: rgba(37, 211, 102, 0.4);
+}
+
+.redes-btn.x {
+  background: rgba(29, 161, 242, 0.1);
+  color: #1da1f2;
+  border-color: rgba(29, 161, 242, 0.4);
+}
+
+.redes-btn.facebook {
+  background: rgba(66, 103, 178, 0.1);
+  color: #4267B2;
+  border-color: rgba(66, 103, 178, 0.4);
+}
+
+.redes-btn.tiktok {
+  background: rgba(124, 58, 237, 0.08);
+  color: #7c3aed;
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+.redes-btn.instagram {
+  background: rgba(225, 48, 108, 0.1);
+  color: #e1306c;
+  border-color: rgba(225, 48, 108, 0.4);
+}
+
+/* ========================================
+   HOVER (ELEGANTE)
+======================================== */
+.redes-btn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+  .redes-title {
+    font-size: 1.6rem;
+  }
+
+  .redes-subtitle {
+    font-size: 0.95rem;
+  }
+}
+/* ========================================
+   WHATSAPP FLOAT · BOTÓN FIJO
+======================================== */
+.wsp-float {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #25d366;
+  color: #fff;
+
+  border-radius: 50%;
+  font-size: 22px;
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  z-index: 4000;
+}
+
+/* HOVER */
+.wsp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* CLICK */
+.wsp-float:active {
+  transform: scale(0.95);
+}
+
+/* ========================================
+   NOTIFICACIÓN · TOAST
+======================================== */
+.noti {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  background: #c8a97e;
+  color: #fff;
+
+  padding: 15px 25px;
+  border-radius: 12px;
+
+  font-weight: 600;
+  font-size: 0.9em;
+
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+
+  opacity: 0;
+  transform: translateY(20px);
+
+  pointer-events: none;
+
+  transition: opacity 0.4s ease, transform 0.4s ease;
+
+  z-index: 4000;
+}
+
+/* ACTIVO */
+.noti.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+/* ========================================
+   FOOTER · BOUTIQUE PREMIUM
+======================================== */
+.footer {
+  background: linear-gradient(180deg,#fdf6f0,#f5e6d8);
+  padding: 70px 10% 40px;
+
+  color: #3a3a3a;
+  position: relative;
+}
+
+/* ========================================
+   LÍNEA DECORATIVA
+======================================== */
+.footer-line {
+  width: 80px;
+  height: 4px;
+
+  background: linear-gradient(90deg,#c8a97e,#e3c9a8);
+  border-radius: 4px;
+
+  margin: 0 auto 40px;
+}
+
+/* ========================================
+   GRID
+======================================== */
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 50px;
+
+  align-items: start;
+}
+
+/* ========================================
+   LOGO
+======================================== */
+.footer-logo {
+  width: 120px;
+  margin-bottom: 10px;
+
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+}
+
+/* ========================================
+   TÍTULOS
+======================================== */
+.footer h3 {
+  color: #c8a97e;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+}
+
+.footer h4 {
+  margin-bottom: 12px;
+
+  font-size: 0.95em;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  color: #444;
+}
+
+/* ========================================
+   TEXTO
+======================================== */
+.footer p {
+  font-size: 0.9em;
+  color: #555;
+  line-height: 1.5;
+}
+
+/* ========================================
+   LINKS
+======================================== */
+.footer-links a {
+  display: inline-block;
+  margin: 6px 0;
+
+  color: #555;
+
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.footer-links a::after {
+  content: "";
+  position: absolute;
+
+  left: 0;
+  bottom: -2px;
+
+  width: 0%;
+  height: 2px;
+
+  background: #c8a97e;
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #c8a97e;
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* ========================================
+   BOTÓN CTA
+======================================== */
+.footer-btn {
+  display: inline-block;
+  margin-top: 15px;
+
+  padding: 8px 18px;
+  border-radius: 999px;
+
+  background: #c8a97e;
+  color: #fff;
+
+  font-size: 0.8em;
+
+  box-shadow: 0 4px 12px rgba(200,169,126,0.3);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.footer-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(200,169,126,0.5);
+}
+
+/* ========================================
+   CONTACTO
+======================================== */
+.footer-contact p {
+  margin: 5px 0;
+}
+
+/* ========================================
+   FOOTER INFERIOR
+======================================== */
+.footer-bottom {
+  margin-top: 50px;
+  padding-top: 20px;
+
+  border-top: 1px solid rgba(0,0,0,0.08);
+
+  text-align: center;
+  font-size: 0.8em;
+  color: #777;
+}
+
+
+/* =========================
+   MODALES (OVERLAY)
+========================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6); /* más profundo */
+
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+
+    opacity: 0;
+    backdrop-filter: blur(4px); /* 🔥 efecto premium */
+    transition: opacity 0.3s ease;
+}
+
+.modal.activo {
+    display: flex;
+    opacity: 1;
+}
+
+/* =========================
+   MODAL BIENVENIDA
+========================= */
+.welcome-modal{
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* =========================
+   CAJA PRINCIPAL
+========================= */
+.welcome-box{
+  background: linear-gradient(180deg,#fdf6f0,#f5e6d8);
+  padding: 25px 20px;
+  border-radius: 16px;
+  text-align:center;
+  max-width: 500px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+  animation: entradaElegante 0.6s ease, respirar 4s ease-in-out infinite;
+}
+.logo-welcome{
+  width: 300px;
+  height: 300px;
+  margin-bottom: 10px;
+
+  opacity: 0;
+  animation: fadeText 0.6s ease forwards;
+  animation-delay: 0.1s;
+
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
+}
+.logo-welcome:hover{
+  transform: scale(1.05);
+}
+.welcome-box::after{
+  content:"";
+  display:block;
+  width:40px;
+  height:3px;
+  background:#c8a97e;
+  margin:15px auto 0;
+  border-radius:2px;
+  opacity:0.6;
+}    
+/* =========================
+   TEXTO
+========================= */
+
+.frase{
+  font-size: 0.9em;
+  color: #6b5c4a;
+  margin: 10px 0 20px;
+  opacity: 0;
+  animation: fadeText 0.6s ease forwards;
+  animation-delay: 0.3s;
+}
+
+/* =========================
+   BOTÓN
+========================= */
+.welcome-box button{
+  position: relative;
+  overflow: hidden;
+
+  background: #c8a97e;
+  color: #fff;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+
+  opacity:0;
+  animation: fadeText 0.6s ease forwards;
+  animation-delay:0.6s;
+
+  transition: all 0.3s ease;
+}
+
+/* EFECTO BRILLO */
+.welcome-box button::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent);
+  transition:0.5s;
+}
+
+.welcome-box button:hover::before{
+  left:100%;
+}
+
+.welcome-box button:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(200,169,126,0.4);
+}
+/* =========================
+   ANIMACIONES
+========================= */
+
+/* Entrada suave */
+@keyframes entradaElegante{
+  0%{
+    opacity:0;
+    transform: translateY(30px) scale(0.9);
+  }
+  100%{
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Texto progresivo */
+@keyframes fadeText{
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
+}
+/* =========================
+   FACTURA
+========================= */
+.factura {
+    text-align:left;
+    font-size:0.9em;
+}
+
+.factura h3 {
+    margin-bottom:10px;
+}
+
+.factura-items {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:10px;
+}
+
+.factura-item {
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px dashed #ddd;
+    padding-bottom:4px;
+}
+
+.factura-total {
+    display:flex;
+    justify-content:space-between;
+    font-size:1.1em;
+    margin:10px 0;
+    color:#c8a97e;
+}
+
+.factura-extra {
+    font-size:0.85em;
+    color:#555;
+}
+/* =========================
+   CONTENIDO DEL MODAL
+========================= */
+.modal-content {
+    background: #fffaf3;
+    padding: 25px;
+    border-radius: 18px;
+    width: 90%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    text-align: center;
+    position: relative;
+
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2); /* profundidad */
+
+    transform: translateY(40px) scale(0.96);
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.modal.activo .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* =========================
+   TÍTULOS Y TEXTO
+========================= */
+.modal-title {
+    margin-bottom: 10px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.modal-total {
+    font-size: 18px;
+    font-weight: 600;
+    color: #c8a97e;
+    margin: 10px 0;
+}
+
+.modal-info {
+    font-size: 13px;
+    color: #777;
+    margin-top: 10px;
+}
+
+/* =========================
+   BOTÓN CERRAR
+========================= */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+    color: #999;
+    transition: 0.2s;
+}
+
+.modal-close:hover {
+    color: #000;
+    transform: scale(1.2);
+}
+
+/* =========================
+   LISTA CARRITO
+========================= */
+#listaCarrito li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    margin: 8px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee;
+}
+
+/* =========================
+   BOTONES GENERALES
+========================= */
+.btn-eliminar {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.btn-eliminar:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+  transform: scale(1.2);
+}
+.carrito-acciones {
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+/* BASE */
+.btn {
+    border: none;
+    padding: 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* PRINCIPAL */
+.btn-primary {
+    background: #c8a97e;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* SECUNDARIO */
+.btn-secondary {
+    background: #eee;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #ddd;
+}
+
+/* WHATSAPP (CONVERSIÓN ALTA) */
+.btn-whatsapp {
+    background: #25D366;
+    color: #fff;
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* ========================================
+   BOTÓN · VACIAR CARRITO
+======================================== */
+.btn-vaciar {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+
+  border-radius: 10px;
+  border: none;
+
+  background: #333;
+  color: #fff;
+
+  cursor: pointer;
+
+  transition: background 0.25s ease, transform 0.2s ease;
+}
+
+/* HOVER */
+.btn-vaciar:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+/* CLICK */
+.btn-vaciar:active {
+  transform: scale(0.96);
+}
+/* =========================
+   MODAL TIENDA
+========================= */
+#modalTienda .tiendas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* =========================
+   NEQUI
+========================= */
+#modalNequi h2 {
+    color: #00c853;
+}
+/* ========================================
+   MODAL IMAGEN (COMPATIBLE CON TU HTML)
+======================================== */
+.modal-img {
+  position: fixed;
+  inset: 0;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+}
+
+/* ACTIVO */
+.modal-img.activo {
+  display: flex;
+}
+
+/* FONDO OSCURO */
+.modal-img::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+}
+
+/* CONTENIDO */
+.modal-img img {
+  position: relative;
+  z-index: 2;
+
+  max-width: 90vw;
+  max-height: 85vh;
+
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+
+  animation: zoomImg 0.3s ease;
+}
+
+/* BOTÓN CERRAR */
+.cerrar-btn {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+
+  z-index: 3;
+
+  color: #fff;
+  font-size: 40px;
+
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cerrar-btn:hover {
+  color: #c8a97e;
+}
+
+/* ANIMACIÓN */
+@keyframes zoomImg {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

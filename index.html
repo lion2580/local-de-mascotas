@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peluditos Fashion</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    
+<!-- ========================================
+     NAVBAR PRINCIPAL · PELUDITOS FASHION
+======================================== -->
+<header class="nav">
+
+  <!-- CONTENEDOR GENERAL DEL NAV -->
+  <div class="nav-container">
+
+    <!-- ========================================
+         LOGO / MARCA
+    ======================================== -->
+    <div class="nav-left">
+      <a href="#" aria-label="Ir al inicio">
+        <img 
+          src="fotos/logo_sin_slogan.png" 
+          alt="Peluditos Fashion" 
+          class="nav-logo">
+      </a>
+    </div>
+
+    <!-- ========================================
+         MENÚ DE NAVEGACIÓN (DESKTOP)
+    ======================================== -->
+    <nav class="nav-links" id="navLinks">
+      <a href="#">Inicio</a>
+      <a href="#top">Ofertas</a>
+      <a href="#productos">Productos</a>
+      <a href="#redes">Contacto</a>
+    </nav>
+
+    <!-- ========================================
+         ACCIONES (DESKTOP)
+    ======================================== -->
+    <div class="nav-right">
+
+      <!-- 🛒 BOTÓN CARRITO
+           ⚠️ NO CAMBIAR ID NI data-count -->
+      <button 
+        id="btnCarrito" 
+        class="icon-nav" 
+        onclick="abrirCarrito()" 
+        data-count="0"
+        aria-label="Abrir carrito">
+        
+        🛒 <span>Carrito</span>
+      </button>
+
+    </div>
+
+    <!-- ========================================
+         ACCIONES (MÓVIL)
+    ======================================== -->
+    <div class="nav-mobile-buttons">
+
+      <!-- Carrito móvil -->
+      <button 
+        class="icon-btn" 
+        onclick="abrirCarrito()" 
+        aria-label="Abrir carrito">
+        🛒
+      </button>
+
+      <!-- Menú hamburguesa -->
+      <button 
+        class="menu-toggle" 
+        onclick="toggleMenu()" 
+        aria-label="Abrir menú">
+        ☰
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+<!-- ========================================
+     OVERLAY PARA MENÚ MÓVIL
+======================================== -->
+<div id="navOverlay" class="nav-overlay"></div>
+
+<!-- ========================================
+     HERO / BANNER PRINCIPAL · PELUDITOS FASHION
+======================================== -->
+<section class="hero">
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="hero-container">
+
+    <!-- ========================================
+         CONTENIDO PRINCIPAL
+    ======================================== -->
+    <div class="hero-content">
+
+      <!-- 🐾 TÍTULO -->
+      <h1 class="hero-title">
+        Estilo único para tu mascota 🐾
+      </h1>
+
+      <!-- DESCRIPCIÓN -->
+      <p class="hero-subtitle">
+        Ropa cómoda, moderna y de alta calidad para consentir a tu peludo.
+      </p>
+
+      <!-- ========================================
+           BENEFICIOS CLAVE
+      ======================================== -->
+      <div class="hero-benefits">
+        <span>🚚 Envíos a toda Colombia</span>
+      </div>
+
+      <!-- ========================================
+           BOTONES DE ACCIÓN
+      ======================================== -->
+      <div class="hero-btns">
+
+        <!-- Ver productos -->
+        <button 
+          onclick="scrollProductos()" 
+          class="btn-hero-primary"
+          aria-label="Ver productos disponibles">
+          
+          🛍 Ver productos
+        </button>
+
+        <!-- WhatsApp -->
+        <button 
+          class="btn-hero-whatsapp" 
+          onclick="enviarPedidoWhatsApp()"
+          aria-label="Comprar por WhatsApp">
+          
+          💬 Comprar por WhatsApp
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     TOP PRODUCTOS · MÁS VENDIDOS
+======================================== -->
+<section class="top-v2" id="top">
+
+  <!-- TÍTULO DE SECCIÓN -->
+  <h2 class="section-title">🔥 Más vendidos</h2>
+
+  <!-- GRID DE PRODUCTOS -->
+  <div class="grid-v2">
+
+    <!-- ========================================
+         PRODUCTO · BUZO ROSA (TOP)
+    ======================================== -->
+    <div class="card card-v2">
+
+      <!-- HEADER / NOMBRE -->
+      <div class="card-header">
+        <p class="nombre">
+          Buzo rosa <span class="top-label">TOP</span>
+        </p>
+      </div>
+
+      <!-- ========================================
+           IMAGEN + ACCIONES
+      ======================================== -->
+      <div class="img-box">
+
+        <!-- IMAGEN DEL PRODUCTO -->
+        <img 
+          src="fotos/buzo_rosa.jpg" 
+          alt="Buzo rosa para mascota">
+
+        <!-- 🔍 BOTÓN EXPANDIR IMAGEN -->
+        <button 
+          class="expand-btn" 
+          onclick="abrirImagen(this)"
+          aria-label="Ver imagen ampliada">
+          ⛶
+        </button>
+
+        <!-- ℹ️ INFORMACIÓN HOVER -->
+        <div class="info-box">
+
+          <span class="info-btn">i</span>
+
+          <div class="info-overlay">
+            <div class="info-content">
+              Buzo en piel de conejo tipo piña.<br>
+              Cuello y puños en algodón.<br>
+              Diseño cómodo, cálido y confortable.
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- ========================================
+           INFORMACIÓN DEL PRODUCTO
+      ======================================== -->
+      <div class="card-info">
+
+        <!-- PRECIO DINÁMICO -->
+        <p class="precio" data-base="45000">
+          Selecciona una talla
+        </p>
+
+        <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+        <div 
+          class="tallas" 
+          data-precios='{
+            "XS":20000,"S":25000,"M":30000,"L":35000,
+            "XL":40000,"XXL":45000,"XXXL":50000
+          }'>
+
+          <button class="talla-btn">XS</button>
+          <button class="talla-btn">S</button>
+          <button class="talla-btn">M</button>
+          <button class="talla-btn">L</button>
+          <button class="talla-btn">XL</button>
+          <button class="talla-btn">XXL</button>
+          <button class="talla-btn">XXXL</button>
+
+        </div>
+
+      </div>
+
+      <!-- ========================================
+           ACCIÓN PRINCIPAL
+      ======================================== -->
+      <button 
+        class="btn-comprar" 
+        onclick="agregarCarrito(this)"
+        aria-label="Agregar buzo rosa al carrito">
+        
+        Agregar al carrito
+      </button>
+
+    </div>
+   <!-- ========================================
+     PRODUCTO · HOODIE VINO TINTO (TOP)
+======================================== -->
+<div class="card card-v2">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">
+      Hoodie vino tinto <span class="top-label">TOP</span>
+    </p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/adidog.jpg" 
+      alt="Hoodie vino tinto para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR (AGREGADO) -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        <div class="info-content">
+          Hoodie color vino tinto con capota.<br>
+          Tela tipo perchado.<br>
+          Ideal para climas fríos.
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIÓN PRINCIPAL
+  ======================================== -->
+  <button 
+    class="btn-comprar" 
+    onclick="agregarCarrito(this)"
+    aria-label="Agregar hoodie vino tinto al carrito">
+    
+    Agregar al carrito
+  </button>
+
+</div>
+  </div>
+
+</section>
+
+<!-- =========================
+     CATEGORÍAS
+========================= -->
+<section class="categorias">
+
+    <h2>Explora categorías 🐾</h2>
+
+    <div class="categorias-grid">
+
+        <div class="cat" data-cat="ropa">
+            <span class="cat-icon">👕</span>
+            <p>Ropa</p>
+        </div>
+
+        <div class="cat" data-cat="accesorios">
+            <span class="cat-icon">🎀</span>
+            <p>Accesorios</p>
+        </div>
+
+        <div class="cat" data-cat="juguetes">
+            <span class="cat-icon">🧸</span>
+            <p>Juguetes</p>
+        </div>
+
+        <div class="cat cat-destacado" data-cat="especial">
+    <span class="cat-icon">⭐</span>
+    <p>Destacados</p>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     PRODUCTOS / CATÁLOGO
+========================= -->
+<section class="productos" id="productos">
+
+    <h2 class="section-title">🐾 Productos destacados</h2>
+
+    <div class="grid-v2">
+
+<!-- ========================================
+     PRODUCTO · HOODIE VINO TINTO
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Hoodie vino tinto</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/adidog.jpg" 
+      alt="Hoodie vino tinto para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR (AGREGADO) -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Hoodie color vino tinto con capota.<br>
+        Tela tipo perchado.<br>
+        Ideal para climas fríos.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES (CARRITO + COMPRA DIRECTA)
+  ======================================== -->
+  <div class="card-buttons">
+
+    <!-- Agregar al carrito -->
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar hoodie vino tinto al carrito">
+      
+      Agregar
+    </button>
+
+    <!-- Compra directa -->
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar hoodie vino tinto ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     PRODUCTO · BUZO ROSA
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Buzo rosa</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/buzo_rosa.jpg" 
+      alt="Buzo rosa para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR (AGREGADO) -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Buzo en piel de conejo tipo piña.<br>
+        Cuello y puños en algodón.<br>
+        Diseño cómodo, cálido y abrigador.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES (CARRITO + COMPRA DIRECTA)
+  ======================================== -->
+  <div class="card-buttons">
+
+    <!-- Agregar al carrito -->
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar buzo rosa al carrito">
+      
+      Agregar
+    </button>
+
+    <!-- Compra directa -->
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar buzo rosa ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+<!-- ========================================
+     PRODUCTO · BUZO GRIS
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Buzo gris</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/buzo_gris.jpg" 
+      alt="Buzo gris para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR (AGREGADO) -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Buzo en piel de conejo tipo piña.<br>
+        Cuello y puños en algodón.<br>
+        Diseño cómodo, cálido y abrigador.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES (CARRITO + COMPRA DIRECTA)
+  ======================================== -->
+  <div class="card-buttons">
+
+    <!-- Agregar al carrito -->
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar buzo gris al carrito">
+      
+      Agregar
+    </button>
+
+    <!-- Compra directa -->
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar buzo gris ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     PRODUCTO · BUZO BEIGE
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Buzo beige</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/buzo_beige.jpg" 
+      alt="Buzo beige para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR (AGREGADO) -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Tela tipo piel de conejo acanalada.<br>
+        Suavidad premium al tacto.<br>
+        Material licrado que brinda un ajuste cómodo y flexible.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES (CARRITO + COMPRA DIRECTA)
+  ======================================== -->
+  <div class="card-buttons">
+
+    <!-- Agregar al carrito -->
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar buzo beige al carrito">
+      
+      Agregar
+    </button>
+
+    <!-- Compra directa -->
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar buzo beige ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     PRODUCTO · CHAQUETA GRIS
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Chaqueta gris</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/gris_jpg.jpeg" 
+      alt="Chaqueta gris para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Chaqueta gris de textura lisa y elegante.<br>
+        Material suave que brinda confort y abrigo.<br>
+        Diseño moderno para tu mascota.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES
+  ======================================== -->
+  <div class="card-buttons">
+
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar chaqueta gris al carrito">
+      
+      Agregar
+    </button>
+
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar chaqueta gris ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     PRODUCTO · CAMISETA AZUL ESCARCHADA
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Camiseta azul escarchada</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/azul_escarchado.jpg" 
+      alt="Camiseta azul escarchada para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Camiseta azul con detalles de escarcha.<br>
+        Material suave y abrigador tipo algodón.<br>
+        Estilo llamativo y cómodo para tu mascota.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES
+  ======================================== -->
+  <div class="card-buttons">
+
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar camiseta azul al carrito">
+      
+      Agregar
+    </button>
+
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar camiseta azul ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     PRODUCTO · BUZO ROJO
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Buzo rojo</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/rojo.jpg" 
+      alt="Buzo rojo para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Buzo rojo de acabado liso con sutil relieve.<br>
+        Material suave que brinda abrigo y confort.<br>
+        Estilo elegante y cómodo para tu mascota.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ NO MODIFICAR DATA) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":20000,"S":25000,"M":30000,"L":35000,
+        "XL":40000,"XXL":45000,"XXXL":50000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES
+  ======================================== -->
+  <div class="card-buttons">
+
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar buzo rojo al carrito">
+      
+      Agregar
+    </button>
+
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar buzo rojo ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     PRODUCTO · CAMISETA SELECCIÓN COLOMBIA
+======================================== -->
+<div class="card card-v2" data-categoria="ropa">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Camiseta Colombia</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/camisa_colombia.jpg" 
+      alt="Camiseta de la Selección Colombia para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Camiseta de la Selección Colombia.<br>
+        Diseño icónico con detalles vibrantes y modernos.<br>
+        Ligera, cómoda y perfecta para lucir con orgullo.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS (⚠️ PRECIOS DIFERENTES) -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":25000,"S":30000,"M":35000,"L":40000,
+        "XL":45000,"XXL":50000,"XXXL":55000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES
+  ======================================== -->
+  <div class="card-buttons">
+
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar camiseta Colombia al carrito">
+      
+      Agregar
+    </button>
+
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar camiseta Colombia ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+ <!-- ========================================
+     PRODUCTO · CAMISETA COLOMBIA + PAÑOLETA
+======================================== -->
+<div class="card card-v2" data-categoria="especial">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Camiseta Colombia + pañoleta</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/camisa_pañoleta.jpg" 
+      alt="Camiseta de Colombia con pañoleta para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Camiseta de la Selección Colombia con pañoleta a juego.<br>
+        Diseño con mariposas amarillas de estilo vibrante.<br>
+        Conjunto cómodo y perfecto para lucir con orgullo.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO BASE -->
+    <p class="precio" data-base="45000">
+      Selecciona una talla
+    </p>
+
+    <!-- TALLAS -->
+    <div 
+      class="tallas" 
+      data-precios='{
+        "XS":25000,"S":30000,"M":35000,"L":40000,
+        "XL":45000,"XXL":50000,"XXXL":55000
+      }'>
+
+      <button class="talla-btn">XS</button>
+      <button class="talla-btn">S</button>
+      <button class="talla-btn">M</button>
+      <button class="talla-btn">L</button>
+      <button class="talla-btn">XL</button>
+      <button class="talla-btn">XXL</button>
+      <button class="talla-btn">XXXL</button>
+
+    </div>
+
+    <!-- ========================================
+         PAÑOLETA (VARIANTE EXTRA)
+    ======================================== -->
+    <div 
+      class="panioleta" 
+      data-precios='{
+        "Pequeña":10000,
+        "Mediana":13000,
+        "Grande":15000
+      }'>
+
+      <p class="subtitulo">Selecciona tamaño de pañoleta:</p>
+
+      <button class="panioleta-btn">Pequeña</button>
+      <button class="panioleta-btn">Mediana</button>
+      <button class="panioleta-btn">Grande</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES
+  ======================================== -->
+  <div class="card-buttons">
+
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar conjunto Colombia al carrito">
+      
+      Agregar
+    </button>
+
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar conjunto Colombia ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     ACCESORIO · PAÑOLETA COLOMBIA
+======================================== -->
+<div class="card card-v2" data-categoria="accesorios">
+
+  <!-- HEADER / NOMBRE -->
+  <div class="card-header">
+    <p class="nombre">Pañoleta Colombia</p>
+  </div>
+
+  <!-- ========================================
+       IMAGEN + ACCIONES
+  ======================================== -->
+  <div class="img-box">
+
+    <!-- IMAGEN DEL PRODUCTO -->
+    <img 
+      src="fotos/colombia.jpg" 
+      alt="Pañoleta de Colombia para mascota">
+
+    <!-- 🔍 BOTÓN EXPANDIR -->
+    <button 
+      class="expand-btn" 
+      onclick="abrirImagen(this)"
+      aria-label="Ver imagen ampliada">
+      ⛶
+    </button>
+
+    <!-- ℹ️ INFORMACIÓN HOVER -->
+    <div class="info-box">
+
+      <span class="info-btn">i</span>
+
+      <div class="info-overlay">
+        Pañoleta estilo Selección Colombia.<br>
+        Colores vibrantes que resaltan el orgullo tricolor.
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       INFORMACIÓN DEL PRODUCTO
+  ======================================== -->
+  <div class="card-info">
+
+    <!-- PRECIO DINÁMICO -->
+    <p class="precio" data-base="0">
+      Selecciona un tamaño
+    </p>
+
+    <!-- ========================================
+         VARIANTE · TAMAÑO DE PAÑOLETA
+    ======================================== -->
+    <div 
+      class="panioleta" 
+      data-precios='{
+        "Pequeña":10000,
+        "Mediana":13000,
+        "Grande":15000
+      }'>
+
+      <p class="subtitulo">Tamaño:</p>
+
+      <button class="panioleta-btn">Pequeña</button>
+      <button class="panioleta-btn">Mediana</button>
+      <button class="panioleta-btn">Grande</button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       ACCIONES
+  ======================================== -->
+  <div class="card-buttons">
+
+    <button 
+      class="btn-comprar" 
+      onclick="agregarCarrito(this)"
+      aria-label="Agregar pañoleta Colombia al carrito">
+      
+      Agregar
+    </button>
+
+    <button 
+      class="btn-comprar compra" 
+      onclick="comprarDirecto(this)"
+      aria-label="Comprar pañoleta Colombia ahora">
+      
+      Comprar
+    </button>
+
+  </div>
+
+</div>
+
+</section>
+
+<!-- ========================================
+     CTA · LLAMADO A LA ACCIÓN FINAL
+======================================== -->
+<section class="cta" id="cta">
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="cta-container">
+
+    <!-- CONTENIDO -->
+    <div class="cta-content">
+
+      <!-- ========================================
+           TÍTULO
+      ======================================== -->
+      <h2 class="cta-title">
+        🚚 Envíos a todo Colombia
+      </h2>
+
+      <!-- MENSAJE PRINCIPAL -->
+      <p class="cta-text">
+        Recibe tu pedido de forma rápida, segura y sin complicaciones.
+      </p>
+
+      <!-- PRUEBA SOCIAL -->
+      <span class="cta-extra">
+        🔥 Más de 50 pedidos realizados esta semana
+      </span>
+
+      <!-- ========================================
+           BOTÓN DE ACCIÓN
+      ======================================== -->
+      <button 
+        class="cta-btn" 
+        onclick="irWhatsApp()"
+        aria-label="Pedir por WhatsApp">
+        
+        🛒 Pedir ahora por WhatsApp
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     ENVÍOS · FORMULARIO DE DATOS
+======================================== -->
+<section class="envios" id="envios">
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="envios-container">
+
+    <!-- CONTENIDO -->
+    <div class="envios-content">
+
+      <!-- ========================================
+           TÍTULO
+      ======================================== -->
+      <h2 class="envios-title">
+        📦 Datos de envío
+      </h2>
+
+      <!-- MENSAJE -->
+      <p class="envios-text">
+        Completa tus datos para recibir tu pedido de forma rápida y segura.
+      </p>
+
+      <!-- ========================================
+           RESUMEN / CONFIANZA
+      ======================================== -->
+      <div class="resumen-envio">
+        <p>🛒 Tu pedido será enviado a esta dirección</p>
+        <small>* Confirmaremos los detalles por WhatsApp</small>
+      </div>
+
+      <!-- ========================================
+           FORMULARIO
+      ======================================== -->
+      <form id="formEnvios" autocomplete="on">
+
+        <!-- NOMBRE -->
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input 
+            type="text" 
+            id="nombre" 
+            name="nombre"
+            placeholder="Ej: Juan Pérez"
+            required>
+        </div>
+
+        <!-- CIUDAD -->
+        <div class="form-group">
+          <label for="ciudad">Ciudad</label>
+          <input 
+            type="text" 
+            id="ciudad" 
+            name="ciudad"
+            placeholder="Ej: Bogotá"
+            required>
+        </div>
+
+        <!-- DIRECCIÓN -->
+        <div class="form-group">
+          <label for="direccion">Dirección</label>
+          <textarea 
+            id="direccion" 
+            name="direccion"
+            rows="3" 
+            placeholder="Ej: Calle 123 #45-67, barrio..."
+            required></textarea>
+        </div>
+
+        <!-- TELÉFONO -->
+        <div class="form-group">
+          <label for="telefono">Teléfono / WhatsApp</label>
+          <input 
+            type="tel" 
+            id="telefono" 
+            name="telefono"
+            placeholder="Ej: 3001234567"
+            pattern="[0-9]{10}"
+            required>
+        </div>
+
+        <!-- ========================================
+             BOTÓN DE ENVÍO
+        ======================================== -->
+        <button 
+          type="submit" 
+          class="btn-envio"
+          aria-label="Confirmar pedido">
+          
+          🚀 Confirmar pedido
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     REDES SOCIALES · CONTACTO Y COMUNIDAD
+======================================== -->
+<section class="redes" id="redes">
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="redes-container">
+
+    <!-- ========================================
+         ENCABEZADO
+    ======================================== -->
+    <div class="redes-header">
+
+      <h2 class="redes-title">
+        ¡Síguenos y contáctanos!
+      </h2>
+
+      <p class="redes-subtitle">
+        Estamos en todas nuestras redes para que no te pierdas ninguna novedad 🐾
+      </p>
+
+    </div>
+
+    <!-- ========================================
+         BOTONES DE REDES
+    ======================================== -->
+    <div class="redes-grid">
+
+      <!-- WhatsApp -->
+      <a 
+        href="https://wa.me/573116862960"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="redes-btn whatsapp"
+        aria-label="Contactar por WhatsApp">
+        
+        🟢 WhatsApp
+      </a>
+
+      <!-- X (Twitter) -->
+      <a 
+        href="https://www.x.com/tuusuario"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="redes-btn x"
+        aria-label="Ver perfil en X">
+        
+        🐦 X
+      </a>
+
+      <!-- Facebook -->
+      <a 
+        href="https://www.facebook.com/tuusuario"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="redes-btn facebook"
+        aria-label="Ver página de Facebook">
+        
+        📘 Facebook
+      </a>
+
+      <!-- TikTok -->
+      <a 
+        href="https://www.tiktok.com/@peluditosfashion2024"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="redes-btn tiktok"
+        aria-label="Ver perfil de TikTok">
+        
+        🎵 TikTok
+      </a>
+
+      <!-- Instagram -->
+      <a 
+        href="https://www.instagram.com/peluditosfashion2024"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="redes-btn instagram"
+        aria-label="Ver perfil de Instagram">
+        
+        📸 Instagram
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========================================
+     FOOTER · PELUDITOS FASHION
+======================================== -->
+<footer class="footer">
+
+  <!-- LÍNEA DECORATIVA -->
+  <div class="footer-line"></div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="footer-grid">
+
+    <!-- ========================================
+         MARCA
+    ======================================== -->
+    <div class="footer-brand">
+
+      <h3>🐾 Peluditos Fashion</h3>
+
+      <p>
+        Diseño, estilo y comodidad para tu mascota 🐾
+      </p>
+
+      <!-- CTA -->
+      <a 
+        href="#productos" 
+        class="footer-btn"
+        aria-label="Explorar productos">
+        
+        Explorar productos
+      </a>
+
+    </div>
+
+    <!-- ========================================
+         NAVEGACIÓN
+    ======================================== -->
+    <div class="footer-links">
+
+      <h4>Explorar</h4>
+
+      <a href="#">Inicio</a><br>
+      <a href="#productos">Productos</a><br>
+      <a href="#top">Destacados</a><br>
+      <a href="#redes">Contacto</a>
+
+    </div>
+
+    <!-- ========================================
+         CONTACTO
+    ======================================== -->
+    <div class="footer-contact">
+
+      <h4>Contacto</h4>
+
+      <p>📍 Colombia</p>
+      <p>📱 Atención por WhatsApp</p>
+      <p>⏰ Atención diaria</p>
+
+    </div>
+
+  </div>
+
+  <!-- ========================================
+       PARTE INFERIOR
+  ======================================== -->
+  <div class="footer-bottom">
+    <p>© 2026 Peluditos Fashion · Todos los derechos reservados</p>
+  </div>
+
+</footer>
+
+<!-- ========================================
+     BOTÓN FLOTANTE WHATSAPP
+======================================== -->
+<a 
+  href="https://wa.me/573116862960" 
+  target="_blank"
+  rel="noopener noreferrer"
+  class="wsp-float"
+  aria-label="Contactar por WhatsApp">
+  
+  💬
+</a>
+
+<!-- =========================
+     NOTIFICACIONES
+========================= -->
+<div id="notificacion" class="noti"></div>
+
+<!-- ========================================
+     🛒 MODAL · CARRITO
+======================================== -->
+<div class="modal" id="modalCarrito">
+  <div class="modal-content">
+
+    <!-- CERRAR -->
+    <span class="modal-close" onclick="cerrarCarrito()">&times;</span>
+
+    <!-- TÍTULO -->
+    <h2 class="modal-title">🛒 Tu carrito</h2>
+
+    <!-- LISTA -->
+    <ul id="listaCarrito"></ul>
+
+    <!-- TOTAL -->
+    <p id="total" class="modal-total"></p>
+
+    <!-- ACCIONES -->
+    <div class="carrito-acciones">
+      <button class="btn btn-danger" onclick="vaciarCarrito()">
+        🗑 Vaciar carrito
+      </button>
+    </div>
+
+    <!-- MÉTODO DE ENTREGA -->
+    <div class="modal-actions">
+      <h3>¿Cómo deseas recibir tu pedido?</h3>
+
+      <button class="btn btn-primary" onclick="abrirModalTienda()">
+        🏬 Recoger en tienda
+      </button>
+
+      <button class="btn btn-secondary" onclick="envioDomicilio()">
+        🚚 Envío a domicilio
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================
+     📍 MODAL · SELECCIÓN DE TIENDA
+======================================== -->
+<div class="modal" id="modalTienda">
+  <div class="modal-content">
+
+    <span class="modal-close" onclick="cerrarModalTienda()">&times;</span>
+
+    <h2 class="modal-title">📍 Selecciona tienda</h2>
+
+    <div class="tiendas-lista">
+
+      <button class="btn" onclick="seleccionarTienda('Paseo Villa del Río')">
+        Paseo Villa del Río
+      </button>
+
+      <button class="btn" onclick="seleccionarTienda('Viva Fontibón')">
+        Viva Fontibón
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================
+     💰 MODAL · MÉTODO DE PAGO (TIENDA)
+======================================== -->
+<div class="modal" id="modalPagoTienda">
+  <div class="modal-content">
+
+    <span class="modal-close" onclick="cerrarModal('modalPagoTienda')">&times;</span>
+
+    <h2 class="modal-title">💰 Método de pago</h2>
+
+    <p class="modal-info">
+      Selecciona cómo deseas pagar tu pedido
+    </p>
+
+    <div class="modal-actions">
+
+      <button class="btn btn-secondary" onclick="pagoTienda('En tienda')">
+        💵 Pagar en tienda
+      </button>
+
+      <button class="btn btn-primary" onclick="pagoTienda('Nequi')">
+        💳 Pagar anticipado (Nequi)
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================
+     ✅ MODAL · CONFIRMACIÓN DE PEDIDO
+======================================== -->
+<div class="modal" id="modalConfirmacion">
+  <div class="modal-content">
+
+    <span class="modal-close" onclick="cerrarModal('modalConfirmacion')">&times;</span>
+
+    <h2 class="modal-title">✅ Confirmar pedido</h2>
+
+    <!-- RESUMEN DINÁMICO -->
+    <div id="resumenConfirmacion" class="modal-resumen"></div>
+
+    <div class="modal-actions">
+
+      <button class="btn btn-secondary" onclick="cerrarModal('modalConfirmacion')">
+        Cancelar
+      </button>
+
+      <button class="btn btn-primary" onclick="continuarFlujo()">
+        Confirmar pedido
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================
+     ⚠️ MODAL · CONFIRMAR ACCIÓN
+======================================== -->
+<div class="modal" id="modalConfirmarAccion">
+  <div class="modal-content">
+
+    <h2 class="modal-title">⚠️ Confirmar acción</h2>
+
+    <p id="mensajeConfirmacion" class="modal-info"></p>
+
+    <div class="modal-actions">
+
+      <button class="btn btn-secondary" onclick="cancelarAccion()">
+        Cancelar
+      </button>
+
+      <button class="btn btn-danger" id="btnConfirmarAccion">
+        Confirmar
+      </button>
+
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================
+     💳 MODAL · PAGO NEQUI
+======================================== -->
+<div class="modal" id="modalNequi">
+  <div class="modal-content">
+
+    <span class="modal-close" onclick="cerrarModal('modalNequi')">&times;</span>
+
+    <h2 class="modal-title">💳 Pago con Nequi</h2>
+
+    <p>Envía el pago a:</p>
+    <h3 id="numeroNequi">3116862960</h3>
+
+    <p>Total a pagar:</p>
+    <h2 id="totalNequi" class="modal-total"></h2>
+
+    <p class="modal-info">
+      Después de realizar el pago, continúa para completar tu pedido.
+    </p>
+
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="confirmarPagoNequi()">
+        Ya realicé el pago
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================
+     👋 MODAL · BIENVENIDA
+======================================== -->
+<div class="welcome-modal" id="welcomeModal">
+
+  <div class="welcome-box">
+
+    <img 
+      src="fotos/descarga.png" 
+      alt="Peluditos Fashion" 
+      class="logo-welcome">
+
+    <p class="frase">
+      Estilo y comodidad <br>
+      para quienes más amas 🐾
+    </p>
+
+    <button onclick="cerrarWelcome()">
+      Explorar
+    </button>
+
+  </div>
+
+</div>
+
+<!-- ========================================
+     🔍 MODAL · IMAGEN (EXPANDIR)
+======================================== -->
+<div 
+  id="modalImg" 
+  class="modal-img" 
+  onclick="cerrarDesdeFondo(event)">
+
+  <span class="cerrar-btn" onclick="cerrarImagen()">&times;</span>
+
+  <img id="imgGrande" alt="Imagen ampliada">
+
+</div>
+<!-- =========================
+     SCRIPTS
+========================= -->
+<script src="app.js"></script>
+
+</body>
+</html>
